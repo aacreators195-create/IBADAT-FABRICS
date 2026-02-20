@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibadat | Fabric Artistry By Gunreet</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Poppins:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <style>
+        :root {
+            --soft-pink: #FAF5F3;
+            --blush-pink: #F7EDE8;
+            --dusty-rose: #C48A8A;
+            --warm-rose: #D9A9B8;
+            --royal-gold: #D4AF37;
+            --charcoal: #1A1A1A;
+            --soft-shadow: 0 20px 40px rgba(196, 138, 138, 0.15);
+        }
+
+        body {
+            background: var(--soft-pink);
+            color: var(--charcoal);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif { font-family: 'Cinzel Decorative', serif; }
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--soft-pink); }
+        ::-webkit-scrollbar-thumb { background: var(--dusty-rose); border-radius: 10px; }
+
+        /* Particles */
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--dusty-rose), transparent);
+            border-radius: 50%; opacity: 0.4;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(110vh) translateX(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Glassmorphism Navigation */
+        .glass-nav {
+            background: rgba(250, 245, 243, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        /* Premium Buttons */
+        .btn-gold-outline {
+            position: relative; overflow: hidden; z-index: 1;
+            border: 1px solid var(--royal-gold); color: var(--royal-gold);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gold-outline::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%; background: var(--royal-gold);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: -1;
+        }
+        .btn-gold-outline:hover::after { left: 0; }
+        .btn-gold-outline:hover { color: white; }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, var(--dusty-rose), var(--royal-gold), var(--dusty-rose));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Image Reveals */
+        .img-reveal {
+            clip-path: inset(0 100% 0 0);
+            transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .aos-animate .img-reveal { clip-path: inset(0 0 0 0); }
+
+        /* Popup */
+        .popup-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26, 26, 26, 0.8); backdrop-filter: blur(10px);
+            z-index: 9999; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .popup-overlay.active { display: flex; opacity: 1; }
+
+        /* Animated Scroll Indicator */
+        .scroll-down { animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <nav class="glass-nav fixed top-0 w-full z-50 py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="text-2xl md:text-3xl font-bold tracking-widest gradient-text cursor-pointer" onclick="window.scrollTo(0,0)">IBADAT</div>
+        <div class="hidden lg:flex space-x-8 uppercase text-[10px] font-semibold tracking-[0.3em]">
+            <a href="#collections" class="hover:text-[#D4AF37] transition">Collections</a>
+            <a href="#creation" class="hover:text-[#D4AF37] transition">The Craft</a>
+            <a href="#exhibitions" class="hover:text-[#D4AF37] transition">Exhibitions</a>
+            <a href="#reviews" class="hover:text-[#D4AF37] transition">Adoration</a>
+        </div>
+        <button onclick="openInquiryPopup('General Inquiry')" class="btn-gold-outline px-8 py-3 text-[10px] font-bold tracking-[0.3em] rounded-full">
+            INQUIRE
+        </button>
+    </nav>
+
+    <section id="home" class="h-screen relative flex flex-col items-center justify-center text-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1920&q=80" 
+             class="absolute inset-0 w-full h-full object-cover opacity-[0.25] parallax-bg scale-105" alt="Hero">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--soft-pink)] opacity-80"></div>
+        
+        <div class="relative z-10 px-4 mt-20" data-aos="fade-up" data-aos-duration="1500">
+            <h2 class="text-[#C48A8A] playfair italic mb-6 tracking-widest text-lg">Fabric Artistry By Gunreet</h2>
+            <h1 class="text-6xl md:text-8xl lg:text-[7rem] serif mb-8 leading-[0.9]">Crafting <br><span class="gradient-text">Timeless</span> Elegance</h1>
+            <p class="text-gray-500 max-w-lg mx-auto mb-12 font-light text-sm tracking-widest uppercase">Where tradition meets contemporary luxury.</p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="#collections" class="bg-[#1A1A1A] text-white px-10 py-4 rounded-full tracking-[0.2em] text-[10px] font-bold hover:bg-[#C48A8A] transition duration-500 shadow-2xl">EXPLORE COLLECTION</a>
+                <button onclick="openInquiryPopup('Custom Order')" class="btn-gold-outline px-10 py-4 rounded-full tracking-[0.2em] text-[10px] font-bold bg-white/50 backdrop-blur-sm">BOOK CONSULTATION</button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-down z-10 opacity-50">
+            <span class="text-[10px] tracking-[0.3em] uppercase block mb-2">Scroll</span>
+            <div class="w-[1px] h-12 bg-charcoal mx-auto"></div>
+        </div>
+    </section>
+
+    <section id="creation" class="py-32 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <span class="text-[#C48A8A] text-xs font-bold tracking-[0.4em] uppercase mb-4 block">Behind The Seams</span>
+                <h2 class="serif text-5xl md:text-6xl text-charcoal">The Art of Creation</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-32">
+                <div class="img-reveal relative h-[500px] rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-1000" alt="Fabric Selection">
+                </div>
+                <div data-aos="fade-left" class="md:pl-10 relative">
+                    <span class="text-[#D4AF37] serif text-8xl opacity-20 absolute -z-10 -ml-10 -mt-10">01</span>
+                    <h3 class="serif text-3xl mb-4">Sourcing The Canvas</h3>
+                    <p class="text-gray-500 font-light leading-relaxed mb-8">Every masterpiece begins with the perfect foundation. We ethically source pure silks, breathable cottons, and ethereal chiffons from masterful weavers across the country, ensuring the drape feels as luxurious as it looks.</p>
+                    
+                    <ul class="space-y-4 text-sm text-gray-600 font-light mb-10">
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> Pure Mulberry Silk & Chanderi</li>
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> Handwoven Banarasi Brocades</li>
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> Organic Cotton & Velvet Blends</li>
+                    </ul>
+                    
+                    <div class="border-l-2 border-[#C48A8A] pl-6 py-2">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal font-bold mb-1">Curation Time</p>
+                        <p class="text-gray-400 text-sm font-light italic">3 to 4 weeks of meticulous fabric sourcing</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-32 flex-col-reverse md:flex-row-reverse">
+                <div class="img-reveal relative h-[500px] rounded-3xl overflow-hidden shadow-2xl md:order-2" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1605333333333-e18e8d88000a?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-1000" alt="Embroidery">
+                </div>
+                <div data-aos="fade-right" class="md:pr-10 md:text-right md:order-1 relative flex flex-col items-end">
+                    <span class="text-[#D4AF37] serif text-8xl opacity-20 absolute -z-10 right-0 -mt-10">02</span>
+                    <h3 class="serif text-3xl mb-4 text-right">Handcrafted Embellishments</h3>
+                    <p class="text-gray-500 font-light leading-relaxed mb-8 text-right">Our artisans breathe life into the fabric using age-old techniques. From intricate Zardosi and delicate Chikankari to royal Badla work, every motif is meticulously stitched by hand, taking hundreds of hours of focused dedication.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-10 w-full max-w-xs">
+                        <div class="bg-[var(--soft-pink)] p-4 rounded-xl text-center border border-gray-100">
+                            <span class="block text-[#D4AF37] text-xl mb-2"><i class="fas fa-gem"></i></span>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold block">Zardosi Work</span>
+                        </div>
+                        <div class="bg-[var(--soft-pink)] p-4 rounded-xl text-center border border-gray-100">
+                            <span class="block text-[#D4AF37] text-xl mb-2"><i class="fas fa-leaf"></i></span>
+                            <span class="text-[10px] uppercase tracking-widest font-semibold block">Aari Embroidery</span>
+                        </div>
+                    </div>
+
+                    <div class="border-r-2 border-[#C48A8A] pr-6 py-2 text-right w-full">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal font-bold mb-1">Artisan Dedication</p>
+                        <p class="text-gray-400 text-sm font-light italic">120+ hours of hand-embroidery per suit</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="img-reveal relative h-[500px] rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1594938298596-eb5fd5e53377?auto=format&fit=crop&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-1000" alt="Tailoring">
+                </div>
+                <div data-aos="fade-left" class="md:pl-10 relative">
+                    <span class="text-[#D4AF37] serif text-8xl opacity-20 absolute -z-10 -ml-10 -mt-10">03</span>
+                    <h3 class="serif text-3xl mb-4">Bespoke Tailoring</h3>
+                    <p class="text-gray-500 font-light leading-relaxed mb-8">The final silhouette is carved to your exact measurements. Our master tailors construct the garment with precision, ensuring a flawless fit that honors your body and elevates your presence.</p>
+                    
+                    <ul class="space-y-4 text-sm text-gray-600 font-light mb-10">
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> Personalized Measurement Profiling</li>
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> Precision Cutting & Pattern Making</li>
+                        <li class="flex items-center gap-4"><span class="w-8 h-[1px] bg-[#D4AF37]"></span> The Final Golden Stitch Finishing</li>
+                    </ul>
+
+                    <div class="border-l-2 border-[#C48A8A] pl-6 py-2">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-charcoal font-bold mb-1">The Result</p>
+                        <p class="text-gray-400 text-sm font-light italic">A second-skin fit crafted for royalty</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collections" class="py-32 px-6 max-w-7xl mx-auto relative z-10">
+        <h2 class="text-center text-5xl md:text-6xl serif mb-20" data-aos="fade-down">The Masterpieces</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="bg-white rounded-3xl p-4 group hover:shadow-[0_30px_60px_rgba(212,175,55,0.15)] transition duration-500" data-aos="fade-up" data-aos-delay="100">
+                <div class="overflow-hidden rounded-2xl mb-8 relative">
+                    <div class="absolute inset-0 bg-black/20 z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <button onclick="openInquiryPopup('The Rose Zardosi')" class="bg-white text-charcoal px-6 py-3 rounded-full text-[10px] font-bold tracking-widest uppercase hover:bg-[#D4AF37] hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Quick View</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800" class="w-full h-[500px] object-cover group-hover:scale-110 transition duration-1000" alt="Suit">
+                </div>
+                <div class="text-center pb-4">
+                    <h3 class="serif text-2xl mb-2 group-hover:text-[#D4AF37] transition">The Rose Zardosi</h3>
+                    <p class="text-[10px] text-gray-400 tracking-widest uppercase mb-4">Handcrafted Silk Ensemble</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 group hover:shadow-[0_30px_60px_rgba(212,175,55,0.15)] transition duration-500" data-aos="fade-up" data-aos-delay="300">
+                <div class="overflow-hidden rounded-2xl mb-8 relative">
+                    <div class="absolute inset-0 bg-black/20 z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <button onclick="openInquiryPopup('Gold Badla Chiffon')" class="bg-white text-charcoal px-6 py-3 rounded-full text-[10px] font-bold tracking-widest uppercase hover:bg-[#D4AF37] hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Quick View</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1595910358497-5734560c07ec?auto=format&fit=crop&w=800" class="w-full h-[500px] object-cover group-hover:scale-110 transition duration-1000" alt="Suit">
+                </div>
+                <div class="text-center pb-4">
+                    <h3 class="serif text-2xl mb-2 group-hover:text-[#D4AF37] transition">Gold Badla Chiffon</h3>
+                    <p class="text-[10px] text-gray-400 tracking-widest uppercase mb-4">Royal Badla Artistry</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 group hover:shadow-[0_30px_60px_rgba(212,175,55,0.15)] transition duration-500" data-aos="fade-up" data-aos-delay="500">
+                <div class="overflow-hidden rounded-2xl mb-8 relative">
+                    <div class="absolute inset-0 bg-black/20 z-10 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                        <button onclick="openInquiryPopup('Signature Block Print')" class="bg-white text-charcoal px-6 py-3 rounded-full text-[10px] font-bold tracking-widest uppercase hover:bg-[#D4AF37] hover:text-white transition transform translate-y-4 group-hover:translate-y-0">Quick View</button>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1631233866312-574c23277573?auto=format&fit=crop&w=800" class="w-full h-[500px] object-cover group-hover:scale-110 transition duration-1000" alt="Suit">
+                </div>
+                <div class="text-center pb-4">
+                    <h3 class="serif text-2xl mb-2 group-hover:text-[#D4AF37] transition">Signature Block Print</h3>
+                    <p class="text-[10px] text-gray-400 tracking-widest uppercase mb-4">Artisanal Motifs Collection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="exhibitions" class="py-32 bg-[#1A1A1A] text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1920'); background-size: cover; background-attachment: fixed;"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <h2 class="serif text-5xl md:text-6xl mb-6 gradient-text" data-aos="zoom-in">Upcoming Showcases</h2>
+            <p class="text-gray-400 font-light italic mb-16" data-aos="fade-up">Experience the texture, witness the craft, and meet the artist in person.</p>
+            
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-center bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center md:text-left mb-6 md:mb-0">
+                        <span class="text-[#D4AF37] font-bold tracking-widest text-sm uppercase block mb-1">March 15-17, 2026</span>
+                        <h3 class="serif text-2xl">The Bridal Asia Expo</h3>
+                        <p class="text-gray-400 font-light text-sm">Taj Palace, New Delhi</p>
+                    </div>
+                    <button onclick="openInquiryPopup('RSVP: Bridal Asia Expo')" class="btn-gold-outline px-8 py-3 rounded-full text-[10px] tracking-widest font-bold">RSVP NOW</button>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center bg-white/5 backdrop-blur-md border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center md:text-left mb-6 md:mb-0">
+                        <span class="text-[#D4AF37] font-bold tracking-widest text-sm uppercase block mb-1">April 05, 2026</span>
+                        <h3 class="serif text-2xl">Ibadat Spring Collection Reveal</h3>
+                        <p class="text-gray-400 font-light text-sm">JW Marriott, Chandigarh</p>
+                    </div>
+                    <button onclick="openInquiryPopup('RSVP: Spring Reveal')" class="btn-gold-outline px-8 py-3 rounded-full text-[10px] tracking-widest font-bold">RSVP NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-32 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="serif text-5xl md:text-6xl text-center text-charcoal mb-20" data-aos="fade-down">Words of Adoration</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-[var(--soft-pink)] p-10 rounded-3xl relative" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-left text-4xl text-[#D4AF37] opacity-20 absolute top-8 left-8"></i>
+                    <p class="text-gray-600 font-light italic leading-relaxed mb-8 relative z-10 mt-6">"Wearing an Ibadat creation makes you feel like royalty. The attention to detail on my bridal suit was absolutely breathtaking. Gunreet has magic in her hands."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#C48A8A] flex items-center justify-center text-white font-serif text-xl">S</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Simran K.</h4>
+                            <div class="text-[#D4AF37] text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[var(--soft-pink)] p-10 rounded-3xl relative transform md:-translate-y-6" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-left text-4xl text-[#D4AF37] opacity-20 absolute top-8 left-8"></i>
+                    <p class="text-gray-600 font-light italic leading-relaxed mb-8 relative z-10 mt-6">"I ordered a custom velvet suit for a winter wedding. The zardosi work was impeccable, and the fitting was flawless on the very first try. Truly a premium experience."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#1A1A1A] flex items-center justify-center text-white font-serif text-xl">A</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Aisha M.</h4>
+                            <div class="text-[#D4AF37] text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-[var(--soft-pink)] p-10 rounded-3xl relative" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-left text-4xl text-[#D4AF37] opacity-20 absolute top-8 left-8"></i>
+                    <p class="text-gray-600 font-light italic leading-relaxed mb-8 relative z-10 mt-6">"The fabric quality is unmatched. You can tell they source only the best materials. I've bought three suits so far, and each one is a work of art that I will pass down."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#D4AF37] flex items-center justify-center text-white font-serif text-xl">M</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Meher G.</h4>
+                            <div class="text-[#D4AF37] text-[10px]"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="custom" class="py-32 bg-gradient-to-br from-[#1A1A1A] to-[#2A2A2A] text-white text-center px-6 relative z-10">
+        <div data-aos="zoom-in" data-aos-duration="1500" class="max-w-3xl mx-auto border border-white/10 p-12 md:p-20 rounded-[40px] bg-white/5 backdrop-blur-sm">
+            <h2 class="serif text-5xl md:text-7xl mb-6 gradient-text">Your Vision, Our Art</h2>
+            <p class="text-gray-300 mb-12 font-light italic text-lg leading-relaxed">From hand-picked fabrics to the final golden stitch, we create the bespoke outfit you've always dreamt of.</p>
+            <button onclick="openInquiryPopup('Custom Bespoke Design')" class="bg-[#D4AF37] text-[#1A1A1A] px-12 py-5 rounded-full tracking-[0.3em] text-[10px] font-bold hover:bg-white hover:scale-105 transition duration-300 shadow-[0_0_30px_rgba(212,175,55,0.3)]">START YOUR JOURNEY</button>
+        </div>
+    </section>
+
+    <footer class="pt-24 pb-12 bg-white text-center px-6 relative z-10">
+        <div class="serif text-5xl mb-4 gradient-text">Ibadat</div>
+        <p class="text-[10px] tracking-[0.5em] text-gray-400 uppercase mb-12 font-bold">Fabric Artistry By Gunreet</p>
+        
+        <div class="flex justify-center gap-6 mb-12">
+            <a href="https://instagram.com" target="_blank" class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#D4AF37] hover:border-[#D4AF37] transition duration-300 text-xl"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#D4AF37] hover:border-[#D4AF37] transition duration-300 text-xl"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/918504004745" target="_blank" class="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#D4AF37] hover:border-[#D4AF37] transition duration-300 text-xl"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="text-[10px] tracking-widest text-gray-400 uppercase font-semibold mb-8 space-x-4">
+            <a href="#" class="hover:text-[#D4AF37] transition">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="hover:text-[#D4AF37] transition">Terms of Service</a>
+            <span>|</span>
+            <span>Worldwide Delivery</span>
+        </div>
+        <p class="text-[9px] text-gray-400 tracking-widest">© 2026 IBADAT. ALL RIGHTS RESERVED. NO CASH ON DELIVERY.</p>
+    </footer>
+
+    <a href="https://wa.me/918504004745" class="fixed bottom-8 right-8 w-14 h-14 bg-[#25D366] text-white rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.3)] flex items-center justify-center text-3xl z-50 hover:scale-110 transition-transform duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="inquiryPopup" class="popup-overlay" onclick="closeInquiryPopup(event)">
+        <div class="bg-white p-12 rounded-[40px] max-w-md w-full mx-4 relative transform scale-95 transition-transform duration-300" id="modalContent" onclick="event.stopPropagation()">
+            <button class="absolute top-6 right-8 text-3xl text-gray-400 hover:text-charcoal transition" onclick="closeInquiryPopup(event)">&times;</button>
+            <div class="text-center">
+                <div class="text-[#D4AF37] text-4xl mb-6"><i class="fas fa-envelope-open-text"></i></div>
+                <h3 id="popupTitle" class="serif text-3xl mb-4 text-charcoal">Interested?</h3>
+                <p id="popupText" class="text-gray-500 text-sm mb-10 leading-relaxed font-light">Connect with our stylists directly on WhatsApp. We will assist you with pricing, measurements, and customization details.</p>
+                <a id="whatsappLink" href="#" target="_blank" class="flex items-center justify-center gap-3 w-full bg-[#1A1A1A] text-white py-4 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-[#D4AF37] transition duration-300 shadow-xl">
+                    <i class="fab fa-whatsapp text-lg"></i> Send Message
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize AOS animations
+        AOS.init({ 
+            duration: 1200, 
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-bg');
+            if(parallax && scrolled < window.innerHeight) {
+                parallax.style.transform = `translateY(${scrolled * 0.4}px) scale(1.05)`;
+            }
+        });
+
+        // Gentle Background Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.animationDuration = `${Math.random() * 15 + 15}s`;
+                p.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // Premium Popup Logic
+        function openInquiryPopup(product = "General Inquiry") {
+            const modal = document.getElementById('inquiryPopup');
+            const content = document.getElementById('modalContent');
+            const title = document.getElementById('popupTitle');
+            const link = document.getElementById('whatsappLink');
+            
+            title.innerText = product.replace('RSVP: ', ''); // Clean up title if it's an RSVP
+            
+            let message = `Hi Gunreet! I am interested in ${product}. Please assist me.`;
+            if(product.includes('RSVP')) {
+                message = `Hi Gunreet! I would like to RSVP for the ${product.replace('RSVP: ', '')}.`;
+            }
+            
+            link.href = `https://wa.me/918504004745?text=${encodeURIComponent(message)}`;
+            
+            modal.classList.add('active');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeInquiryPopup(event) {
+            const modal = document.getElementById('inquiryPopup');
+            const content = document.getElementById('modalContent');
+            
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }, 300); // Wait for scale animation
+        }
+    </script>
+</body>
+</html>
